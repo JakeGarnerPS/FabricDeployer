@@ -1,7 +1,7 @@
 {
   "client": "demo",
   "environment": "prod",
-  "topology": "layer_workspace",
+  "topology": "layer_workspaces",
   "capacity_id": "667c93ca-2177-448b-b39b-ea656d994404",
   "workspace_prefix": "demo_medallion",
   "lakehouses": {
