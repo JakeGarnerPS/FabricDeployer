@@ -1,0 +1,27 @@
+# Configure an Azure DevOps service connection using workload identity federation.
+# Protect test/prod through Azure DevOps Environment approvals.
+trigger:
+- main
+pool:
+  vmImage: ubuntu-latest
+parameters:
+- name: environment
+  type: string
+  default: dev
+  values: [dev, test, prod]
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.11'
+- script: |
+    python -m pip install -r requirements.txt
+    python -m unittest discover -s tests
+  displayName: Validate
+- task: AzureCLI@2
+  displayName: Deploy Fabric
+  inputs:
+    azureSubscription: 'REPLACE-WITH-FEDERATED-SERVICE-CONNECTION'
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      python src/deploy.py --config config/${{ parameters.environment }}.json

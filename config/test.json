@@ -1,0 +1,26 @@
+{
+  "client": "demo",
+  "environment": "test",
+  "topology": "single_workspace",
+  "capacity_id": "REPLACE-WITH-FABRIC-CAPACITY-GUID",
+  "workspace_prefix": "demo_medallion",
+  "lakehouses": {
+    "bronze": "lh_bronze",
+    "silver": "lh_silver",
+    "gold": "lh_gold"
+  },
+  "notebooks": {
+    "bronze": "01_bronze_ingest",
+    "silver": "02_silver_clean",
+    "gold": "03_gold_aggregate"
+  },
+  "pipeline_name": "pl_medallion_orchestrator",
+  "deploy_pipeline": true,
+  "logging": {
+    "enabled": true,
+    "lakehouse": "lh_operations",
+    "bootstrap_notebook": "00_ops_bootstrap",
+    "utility_notebook": "00_ops_logging_reference",
+    "health_notebook": "00_ops_health_check"
+  }
+}
