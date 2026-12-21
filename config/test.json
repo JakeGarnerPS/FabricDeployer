@@ -1,8 +1,8 @@
 {
   "client": "demo",
   "environment": "test",
-  "topology": "single_workspace",
-  "capacity_id": "REPLACE-WITH-FABRIC-CAPACITY-GUID",
+  "topology": "layer_workspace",
+  "capacity_id": "667c93ca-2177-448b-b39b-ea656d994404",
   "workspace_prefix": "demo_medallion",
   "lakehouses": {
     "bronze": "lh_bronze",
