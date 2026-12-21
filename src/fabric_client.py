@@ -33,11 +33,17 @@ class FabricClient:
             if not response.ok:
                 raise FabricError(f"{method} {url} -> {response.status_code}: {response.text[:1200]}")
             if response.status_code == 202 and wait:
-                # The API exposes the operation location and retry cadence.
-                location = response.headers.get("Location")
-                if not location:
-                    raise FabricError("202 without Location header; check operation manually")
-                return self.poll(location)
+                
+                operation_id = response.headers.get("x-ms-operation-id")
+
+                if not operation_id:
+                    raise FabricError(
+                        "202 response missing x-ms-operation-id"
+                    )
+
+                operation_url = f"/operations/{operation_id}"
+
+                return self.poll(operation_url)
             return response.json() if response.content else {}
         raise FabricError("Retry limit exceeded")
 
